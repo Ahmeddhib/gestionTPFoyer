@@ -1,0 +1,35 @@
+package com.esprit.gestionfoyertp.entities;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.util.List;
+
+@NoArgsConstructor
+@AllArgsConstructor
+@Getter
+@Setter
+@Entity
+@Data
+public class Chambre {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private long idChambre;
+    private long numChambre;
+    @Enumerated(EnumType.STRING)
+    private TypeChambre typeC;
+
+
+
+    @ManyToOne
+    @JoinColumn(name = "bloc_id")
+    @JsonIgnoreProperties("chambres")
+    private Bloc bloc;
+
+    // Relation : 1 Chambre → * Reservation
+    @OneToMany()
+    @JsonIgnoreProperties("chambres")
+    private List<Reservation> reservations;
+}
